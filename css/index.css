@@ -1,33 +1,51 @@
 
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
-/* 01. 전체 기본 설정 */
+/* 01. 기본 설정 */
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   max-width: 960px;
   margin: 0 auto;
-  padding: 40px;
+  padding: 0 40px;
   background-color: #fafaf8;
   color: #171717;
   font-family: "Pretendard", sans-serif;
   word-break: keep-all;
 }
 
-/* 02. 상단 헤더 */
+/* 02. 상단바 */
 
 header {
+  /* 스크롤해도 상단에 유지 */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 24px;
+
+  background-color: #fafaf8;
+  padding: 24px 0;
   margin-bottom: 80px;
   border-bottom: 1px solid #dddddd;
+
   font-size: 15px;
   font-weight: 500;
+}
+
+.logo {
+  color: #171717;
+  text-decoration: none;
+  font-weight: 600;
 }
 
 header span:nth-child(2) {
@@ -53,7 +71,6 @@ nav a {
   font-weight: 500;
   color: #171717;
   text-decoration: none;
-  text-transform: capitalize;
   transition: color 0.2s ease;
 }
 
@@ -71,19 +88,44 @@ nav a:hover {
   margin: 0 0 40px;
 }
 
-/* 05. 메인 이미지 */
+/* 05. 이미지 영역 */
+
+.hero-container {
+  /* 이미지 위 텍스트의 위치 기준 */
+  position: relative;
+
+  margin-bottom: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+}
 
 .hero {
   display: block;
   width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  background-color: #efefec;
-  border-radius: 12px;
-  margin-bottom: 40px;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center;
 }
 
-/* 06. 자기소개 */
+/* 06. 이미지 위 텍스트 */
+
+.hero-label {
+  /* 부모 요소를 기준으로 배치 */
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: #171717;
+  border-radius: 4px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* 07. 자기소개 */
 
 .desc {
   max-width: 720px;
@@ -102,7 +144,7 @@ nav a:hover {
   color: #171717;
 }
 
-/* 07. 구분선 */
+/* 08. 구분선 */
 
 .divider {
   border: none;
@@ -110,10 +152,10 @@ nav a:hover {
   margin: 64px 0 24px;
 }
 
-/* 08. 하단 푸터 */
+/* 09. 푸터 */
 
 footer {
-  padding-bottom: 24px;
+  padding-bottom: 40px;
   font-size: 13px;
   color: #777777;
 }
@@ -127,18 +169,50 @@ footer a:hover {
   color: #3455db;
 }
 
-/* 09. 키보드 접근성 */
+/* 10. 맨 위로 이동하는 버튼 */
+
+.top-button {
+  /* 브라우저 화면을 기준으로 고정 */
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background-color: #171717;
+  color: #ffffff;
+  border-radius: 50%;
+
+  font-size: 22px;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.top-button:hover {
+  background-color: #3455db;
+  transform: translateY(-4px);
+}
+
+/* 11. 키보드 접근성 */
 
 a:focus-visible {
   outline: 2px solid #3455db;
   outline-offset: 4px;
 }
 
-/* 10. 모바일 화면 대응 */
+/* 12. 모바일 반응형 */
 
 @media (max-width: 768px) {
   body {
-    padding: 24px;
+    padding: 0 24px;
   }
 
   header {
@@ -159,8 +233,18 @@ a:focus-visible {
     margin-bottom: 24px;
   }
 
-  .hero {
+  .hero-container {
     margin-bottom: 24px;
+  }
+
+  .hero {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-label {
+    bottom: 12px;
+    left: 12px;
+    font-size: 10px;
   }
 
   .desc p {
@@ -170,6 +254,13 @@ a:focus-visible {
   .divider {
     margin-top: 40px;
   }
+
+  .top-button {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -177,5 +268,17 @@ a:focus-visible {
     width: 100%;
     margin-left: 0;
     margin-top: 8px;
+  }
+}
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none;
   }
 }
